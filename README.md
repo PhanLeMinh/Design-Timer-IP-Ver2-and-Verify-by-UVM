@@ -97,6 +97,14 @@ Automated 6-stage TCL flow (`01_init.tcl` → `06_signoff.tcl`) covering floorpl
 - **Connectivity Check**: `0` errors / `0` warnings (`pnr/reports/connectivity.rpt`)
 - **Glitch Violations**: `0`
 
+<!-- TODO: Replace with your PnR layout image URLs -->
+<p align="center">
+  <!-- <img width="800" alt="Floorplan and Power Grid" src="PASTE_FLOORPLAN_IMAGE_URL_HERE" /> -->
+</p>
+<p align="center">
+  <!-- <img width="800" alt="Post-Route Final Layout" src="PASTE_POST_ROUTE_IMAGE_URL_HERE" /> -->
+</p>
+
 ---
 
 ## Directory Structure
@@ -113,47 +121,3 @@ Automated 6-stage TCL flow (`01_init.tcl` → `06_signoff.tcl`) covering floorpl
 ├── synth/          # Cadence Genus synthesis Makefile, SDC/TCL scripts, netlist, and QoR reports
 └── pnr/            # Cadence Innovus Place & Route Makefile, TCL scripts, signoff reports, and outputs
 ```
-
----
-
-## How to Run
-
-### UVM Simulation & Regression (QuestaSim)
-```bash
-cd sim
-
-# Compile RTL and UVM testbench (with coverage enabled)
-make build
-
-# Run a single testcase
-make run TESTNAME=timer_cnt_div4_test
-
-# Run the full 96-test regression suite
-perl regress.pl -f regress.cfg
-
-# Merge UCDB coverage databases & view in GUI
-make cov_merge
-make cov_gui TESTNAME=IP_MERGE
-
-# Open waveform viewer
-make wave
-```
-
-### Logic Synthesis (Cadence Genus)
-```bash
-cd synth
-make synth   # Batch synthesis (generates netlist, SDC, and QoR/timing/area/power reports)
-make view    # Open synthesized netlist in Genus GUI
-```
-
-### Physical Design / PnR (Cadence Innovus)
-```bash
-cd pnr
-make run_batch   # Execute full Init -> Floorplan -> Place -> CTS -> Route -> Signoff flow
-```
-
----
-
-## Author
-
-- **Phan Le Minh** — [GitHub](https://github.com/PhanLeMinh)
