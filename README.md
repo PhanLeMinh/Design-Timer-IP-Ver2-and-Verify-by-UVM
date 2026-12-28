@@ -21,18 +21,9 @@ A configurable **APB4-compliant 64-bit Timer & 32-bit PWM IP** designed in Veril
 
 ## System Architecture
 
-```mermaid
-flowchart LR
-    APB["APB4 Bus<br/>(PSEL, PENABLE, PWRITE,<br/>PADDR, PWDATA, PSTRB)"] --> SLV["apb_slave<br/>(1-wait-state PREADY)"]
-    SLV -->|"wr_en / rd_en"| REG["register<br/>(APB Reg Bank, PSLVERR,<br/>Interrupts, Debug Halt)"]
-    REG -->|"tim_prdata, tim_pslverr,<br/>tim_int, pwm_int"| OUT1["APB & IRQ Outputs"]
-    REG -->|"timer_en, div_en, div_mode,<br/>div_val, prescaler, pwm_en, halt_req"| CTRL["counter_control<br/>(Pow2 / 16-bit Prescaler)"]
-    CTRL -->|"cnt_en"| CNT["counter<br/>(64-bit Up-Counter)"]
-    CTRL -->|"pwm_tick"| PWM["pwm_counter<br/>(32-bit Period & Duty)"]
-    CNT -->|"count[63:0]"| REG
-    PWM -->|"tdr0_pwm_cnt,<br/>pwm_period_match"| REG
-    PWM -->|"pwm_out"| OUT2["PWM Output"]
-```
+<p align="center">
+  <img width="1093" alt="Timer IP System Architecture" src="https://github.com/user-attachments/assets/caad2e74-92c5-4951-b57c-fec0dd6e0c3b" />
+</p>
 
 ### RTL Modules (`rtl/`)
 
@@ -65,6 +56,10 @@ All registers are 32-bit aligned with byte-strobe (`tim_pstrb`) write support.
 ---
 
 ## Verification Architecture
+
+<p align="center">
+  <img width="1185" alt="UVM Verification Environment Architecture" src="https://github.com/user-attachments/assets/115521a3-a3c7-448f-9ae8-55dfa6d259dd" />
+</p>
 
 ### UVM Testbench (`tb/`, `apb_vip/`, `regmodel/`, `sequences/`, `testcases/`)
 
@@ -101,14 +96,6 @@ Automated 6-stage TCL flow (`01_init.tcl` → `06_signoff.tcl`) covering floorpl
 - **DRC Verification**: `0` violations (`pnr/reports/drc.rpt`)
 - **Connectivity Check**: `0` errors / `0` warnings (`pnr/reports/connectivity.rpt`)
 - **Glitch Violations**: `0`
-
----
-
-## Screenshots & Results
-
-<img width="1093" height="681" alt="image" src="https://github.com/user-attachments/assets/caad2e74-92c5-4951-b57c-fec0dd6e0c3b" />
-
-<img width="1185" height="566" alt="image" src="https://github.com/user-attachments/assets/115521a3-a3c7-448f-9ae8-55dfa6d259dd" />
 
 ---
 
