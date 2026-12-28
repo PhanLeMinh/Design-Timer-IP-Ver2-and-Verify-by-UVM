@@ -8,7 +8,7 @@
 +define+APB_DATA_WIDTH=32
 
 // Compile VIP design (agent)
--f ./../vip/apb_vip.f
+-f ./../apb_vip/apb_vip.f
 
 // Compile Envrionment
 ../regmodel/register/timer_register_pkg.sv
