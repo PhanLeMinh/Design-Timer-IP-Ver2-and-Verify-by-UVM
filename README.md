@@ -92,6 +92,8 @@ Target clock: **200 MHz (`5.0 ns` period)** | Corner: `PVT_0P9V_125C`
 
 ### Physical Design (PnR) — Cadence Innovus (`pnr/`)
 Automated 6-stage TCL flow (`01_init.tcl` → `06_signoff.tcl`) covering floorplanning, power grid, placement, CTS, routing, parasitic extraction (SPEF), and signoff verification:
+<img width="801" height="783" alt="image" src="https://github.com/user-attachments/assets/7422f222-7a33-4c72-a37b-810e68e4d0dc" />
+
 
 - **DRC Verification**: `0` violations (`pnr/reports/drc.rpt`)
 - **Connectivity Check**: `0` errors / `0` warnings (`pnr/reports/connectivity.rpt`)
