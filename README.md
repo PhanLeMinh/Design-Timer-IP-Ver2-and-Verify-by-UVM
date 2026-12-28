@@ -11,7 +11,7 @@ A configurable **APB4-compliant 64-bit Timer & 32-bit PWM IP** designed in Veril
   - **64-bit Timer Mode (`pwm_en = 0`)**: Free-running 64-bit up-counter (`{TDR1, TDR0}`) with 64-bit compare match (`{TCMP1, TCMP0}`), byte-level counter loading, and automatic reset on falling edge of `timer_en`.
   - **32-bit PWM Mode (`pwm_en = 1`)**: Dedicated 32-bit PWM counter (`TDR0` readback) with programmable period (`TCMP0`) and duty cycle (`TCMP1`), generating `pwm_out` and period-match interrupts.
 - **Dual Clock Prescaling Modes**:
-  - **Power-of-2 Divider (`div_mode = 0`)**: Programmable `div_val` (`0`–`8`) dividing the clock by $2^{\text{div\_val}}$ (`1` to `256`).
+  - **Power-of-2 Divider (`div_mode = 0`)**: Programmable `div_val` (0–8), dividing the clock by `2^div_val` (from 1 to 256).
   - **16-bit Linear Prescaler (`div_mode = 1`)**: Programmable `prescaler` (`0x0000`–`0xFFFF`) dividing the clock by `prescaler + 1` (`1` to `65,536`).
 - **Interrupt Controller**: Separate W1C (Write-1-to-Clear) status flags for Timer (`tim_int`) and PWM (`pwm_int`) gated by global interrupt enable (`TIER.int_en`).
 - **Debug Halt Support**: Hardware `dbg_mode` input paired with software `THCSR.halt_req` / `THCSR.halt_ack` to safely freeze the timer counter during debugging.
