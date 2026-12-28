@@ -1,0 +1,44 @@
+################################################################################
+# mmmc.view - Multi-Corner Multi-Mode Setup for Cadence Innovus
+################################################################################
+
+# 1. Library Sets
+create_library_set -name slow_lib \
+    -timing [list /home/minhphan/project/timer_ip_v2/lib/gsclib045_all_v4.7/gsclib045/timing/slow_vdd1v0_basicCells.lib]
+
+create_library_set -name fast_lib \
+    -timing [list /home/minhphan/project/timer_ip_v2/lib/gsclib045_all_v4.7/gsclib045/timing/fast_vdd1v0_basicCells.lib]
+
+# 2. RC Corners
+create_rc_corner -name rc_slow \
+    -qx_tech_file /home/minhphan/project/timer_ip_v2/lib/gsclib045_all_v4.7/gsclib045_tech/qrc/qx/gpdk045.tch \
+    -T 125
+
+create_rc_corner -name rc_fast \
+    -qx_tech_file /home/minhphan/project/timer_ip_v2/lib/gsclib045_all_v4.7/gsclib045_tech/qrc/qx/gpdk045.tch \
+    -T 0
+
+# 3. Delay Corners
+create_delay_corner -name dc_setup \
+    -library_set slow_lib \
+    -rc_corner rc_slow
+
+create_delay_corner -name dc_hold \
+    -library_set fast_lib \
+    -rc_corner rc_fast
+
+# 4. Constraint Modes
+create_constraint_mode -name func_mode \
+    -sdc_files [list /home/minhphan/project/timer_ip_v2/synth/outputs/timer_top_synth.sdc]
+
+# 5. Analysis Views
+create_analysis_view -name view_setup \
+    -constraint_mode func_mode \
+    -delay_corner dc_setup
+
+create_analysis_view -name view_hold \
+    -constraint_mode func_mode \
+    -delay_corner dc_hold
+
+# 6. Active Analysis Views
+set_analysis_view -setup [list view_setup] -hold [list view_hold]
